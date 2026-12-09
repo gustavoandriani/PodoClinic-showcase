@@ -1,0 +1,830 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PodoClínica — Gestão Universal & Anamnese Podológica</title>
+    <meta
+      name="description"
+      content="Software completo para clínicas de podologia: ficha de anamnese digital com mapa dos pés, agenda, multi-profissional, funcionamento offline em rede local Wi-Fi, app Android e backup em nuvem."
+    />
+    <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <!-- Navbar -->
+    <header class="navbar" id="top">
+      <div class="container nav-inner">
+        <a href="#top" class="brand" aria-label="PodoClínica Início">
+          <img src="./assets/favicon.svg" alt="Logo PodoClínica" class="brand-logo" />
+          <div class="brand-text">
+            <span class="brand-name">PodoClínica</span>
+            <span class="brand-sub">Gestão &amp; Anamnese</span>
+          </div>
+        </a>
+
+        <nav class="nav-links" id="navLinks" aria-label="Navegação principal">
+          <a href="#recursos">Recursos</a>
+          <a href="#preview">Prévia Interativa</a>
+          <a href="#rede-mobile">Rede &amp; App Android</a>
+          <a href="#planos">Planos</a>
+          <a href="#faq">Dúvidas</a>
+        </nav>
+
+        <div class="nav-actions">
+          <a href="#preview" class="btn btn-ghost btn-sm hide-sm">Testar Prévia</a>
+          <button type="button" class="btn btn-primary btn-sm open-contact-modal">
+            Falar com Consultor
+          </button>
+          <button
+            type="button"
+            class="menu-toggle"
+            id="menuToggle"
+            aria-label="Abrir menu"
+            aria-expanded="false"
+          >
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <!-- Hero Section -->
+      <section class="hero">
+        <div class="hero-bg-glow"></div>
+        <div class="container hero-grid">
+          <div class="hero-content">
+            <div class="eyebrow">
+              <span class="pulse-dot"></span>
+              Software Desktop Windows + Rede Wi-Fi + App Android
+            </div>
+            <h1>
+              Sua clínica de podologia organizada, rápida e
+              <span class="text-gradient">sem depender de internet.</span>
+            </h1>
+            <p class="hero-lead">
+              Substitua as fichas de papel por um sistema clínico completo:
+              <strong>anamnese podológica fiel à ficha física</strong>, mapa visual dos pés,
+              agenda por profissional, acesso pelo celular no Wi-Fi da clínica e backup em nuvem opcional.
+            </p>
+
+            <div class="hero-ctas">
+              <a href="#preview" class="btn btn-primary btn-lg">
+                Explorar Sistema Interativo
+              </a>
+              <button type="button" class="btn btn-outline btn-lg open-contact-modal">
+                Solicitar Demonstração
+              </button>
+            </div>
+
+            <div class="hero-trust">
+              <div class="trust-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+                  <polyline points="22 4 12 14.01 9 11.01" />
+                </svg>
+                <span>Funciona 100% offline na recepção</span>
+              </div>
+              <div class="trust-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M5 12.55a11 11 0 0 1 14.08 0" />
+                  <path d="M1.42 9a16 16 0 0 1 21.16 0" />
+                  <path d="M8.53 16.11a6 6 0 0 1 6.95 0" />
+                  <circle cx="12" cy="20" r="1" />
+                </svg>
+                <span>Equipe conectada via Wi-Fi local</span>
+              </div>
+              <div class="trust-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+                  <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                </svg>
+                <span>Banco SQLite local + Nuvem</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-visual">
+            <div class="hero-card-stack">
+              <div class="mock-window">
+                <div class="mock-titlebar">
+                  <div class="mock-dots">
+                    <span></span><span></span><span></span>
+                  </div>
+                  <span class="mock-title">PodoClínica — Painel da Clínica</span>
+                  <span class="mock-badge-online">Servidor Local Ativo</span>
+                </div>
+                <div class="mock-body">
+                  <div class="mock-kpi-row">
+                    <div class="mock-kpi">
+                      <span class="mock-kpi-label">Pacientes</span>
+                      <strong>1.248</strong>
+                    </div>
+                    <div class="mock-kpi">
+                      <span class="mock-kpi-label">Anamneses</span>
+                      <strong>3.410</strong>
+                    </div>
+                    <div class="mock-kpi">
+                      <span class="mock-kpi-label">Hoje</span>
+                      <strong>14</strong>
+                    </div>
+                  </div>
+                  <div class="mock-list">
+                    <div class="mock-row">
+                      <div>
+                        <strong>09:00 · Maria Clara Souza</strong>
+                        <small>Avaliação e Anamnese Podológica</small>
+                      </div>
+                      <span class="status-pill status-done">Concluído</span>
+                    </div>
+                    <div class="mock-row">
+                      <div>
+                        <strong>10:00 · Roberto Almeida</strong>
+                        <small>Onicocriptose · Dra. Camila</small>
+                      </div>
+                      <span class="status-pill status-active">Em atendimento</span>
+                    </div>
+                    <div class="mock-row">
+                      <div>
+                        <strong>11:15 · Fernanda Costa</strong>
+                        <small>Podoprofilaxia · Dr. Lucas</small>
+                      </div>
+                      <span class="status-pill status-confirmed">Confirmado</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="floating-phone-card">
+                <div class="phone-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="5" y="2" width="14" height="20" rx="2" ry="2" />
+                    <line x1="12" y1="18" x2="12.01" y2="18" />
+                  </svg>
+                </div>
+                <div>
+                  <strong>App Android na Sala</strong>
+                  <span>Conectado em <code>192.168.1.15:3001</code></span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Benefícios / Recursos -->
+      <section class="section" id="recursos">
+        <div class="container">
+          <div class="section-header">
+            <span class="section-tag">Feito para a rotina real da podologia</span>
+            <h2>Tudo o que sua clínica precisa, sem sistemas genéricos complicados</h2>
+            <p>
+              Desenvolvido especificamente para podólogas, médicos e clínicas multidisciplinares
+              que precisam de agilidade na recepção e precisão clínica na sala de atendimento.
+            </p>
+          </div>
+
+          <div class="features-grid">
+            <article class="feature-card">
+              <div class="feature-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                  <polyline points="14 2 14 8 20 8" />
+                  <line x1="16" y1="13" x2="8" y2="13" />
+                  <line x1="16" y1="17" x2="8" y2="17" />
+                </svg>
+              </div>
+              <h3>Anamnese Podológica Completa</h3>
+              <p>
+                Dados técnicos (altura, nº e tipo de calçado), histórico com condições de saúde
+                (diabetes, hipertensão, marca-passo, vascular) e avaliação separada de Pé Direito e Pé Esquerdo.
+              </p>
+            </article>
+
+            <article class="feature-card">
+              <div class="feature-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="12" r="10" />
+                  <circle cx="12" cy="12" r="3" />
+                  <line x1="12" y1="2" x2="12" y2="5" />
+                  <line x1="12" y1="19" x2="12" y2="22" />
+                </svg>
+              </div>
+              <h3>Diagrama Visual dos Pés</h3>
+              <p>
+                Marque diretamente nos mapas plantar e dorsal (direito e esquerdo) pontos de
+                onicocriptose (granuloma tipos 1, 2 e 3), calosidades, verruga plantar, fissuras e mais.
+              </p>
+            </article>
+
+            <article class="feature-card">
+              <div class="feature-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+                  <line x1="16" y1="2" x2="16" y2="6" />
+                  <line x1="8" y1="2" x2="8" y2="6" />
+                  <line x1="3" y1="10" x2="21" y2="10" />
+                </svg>
+              </div>
+              <h3>Agenda &amp; Fluxo de Atendimento</h3>
+              <p>
+                Controle agendamentos por profissional e especialidade, altere status
+                (<em>Agendado → Confirmado → Em atendimento → Concluído</em>) e vincule direto à anamnese.
+              </p>
+            </article>
+
+            <article class="feature-card">
+              <div class="feature-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                  <circle cx="9" cy="7" r="4" />
+                  <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+                  <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+                </svg>
+              </div>
+              <h3>Equipe com Código de Acesso</h3>
+              <p>
+                Cadastre podólogas, médicos, enfermeiros e fisioterapeutas com registro profissional
+                (ABRAPO, etc.) e código individual rápido (ex: 1001, 1002) para atender no celular ou PC.
+              </p>
+            </article>
+
+            <article class="feature-card">
+              <div class="feature-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z" />
+                </svg>
+              </div>
+              <h3>Identidade da Sua Clínica</h3>
+              <p>
+                Personalize o sistema com a logomarca da sua clínica e escolha a paleta de cores
+                que combina com o seu consultório.
+              </p>
+            </article>
+
+            <article class="feature-card">
+              <div class="feature-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                </svg>
+              </div>
+              <h3>Backup Local &amp; Nuvem</h3>
+              <p>
+                Banco local ultra-rápido em SQLite (modo WAL) com backups locais automáticos e
+                opção de backup criptografado em nuvem com restauração em 1 clique.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Prévia Interativa -->
+      <section class="section section-alt" id="preview">
+        <div class="container">
+          <div class="section-header">
+            <span class="section-tag">Experimente na prática</span>
+            <h2>Prévia Interativa do PodoClínica</h2>
+            <p>
+              Navegue pelas telas abaixo, clique nos status da agenda, faça marcações no mapa
+              dos pés e veja como o App Android se conecta ao Wi-Fi da clínica.
+            </p>
+          </div>
+
+          <div class="preview-shell">
+            <div class="preview-tabs" role="tablist" aria-label="Módulos do PodoClínica">
+              <button
+                type="button"
+                class="preview-tab active"
+                role="tab"
+                aria-selected="true"
+                data-tab="dashboard"
+              >
+                1. Dashboard &amp; Agenda
+              </button>
+              <button
+                type="button"
+                class="preview-tab"
+                role="tab"
+                aria-selected="false"
+                data-tab="anamnesis"
+              >
+                2. Anamnese &amp; Mapa dos Pés
+              </button>
+              <button
+                type="button"
+                class="preview-tab"
+                role="tab"
+                aria-selected="false"
+                data-tab="mobile"
+              >
+                3. Wi-Fi Local &amp; App Android
+              </button>
+            </div>
+
+            <div class="preview-frame" id="previewFrame">
+              <!-- Tab 1: Dashboard & Agenda -->
+              <div class="preview-panel active" id="tab-dashboard">
+                <div class="app-topbar">
+                  <div class="app-topbar-left">
+                    <img src="./assets/favicon.svg" alt="" class="app-mini-logo" />
+                    <div>
+                      <strong>Clínica PodoVida</strong>
+                      <small>Modo Desktop Windows · Servidor Local Porta 3001</small>
+                    </div>
+                  </div>
+                  <div class="app-topbar-right">
+                    <span class="pill-network">Wi-Fi: http://192.168.1.15:3001</span>
+                  </div>
+                </div>
+
+                <div class="dash-kpis">
+                  <div class="dash-kpi-card">
+                    <span>Pacientes Cadastrados</span>
+                    <strong>1.248</strong>
+                  </div>
+                  <div class="dash-kpi-card">
+                    <span>Profissionais Ativos</span>
+                    <strong>5</strong>
+                  </div>
+                  <div class="dash-kpi-card">
+                    <span>Fichas de Anamnese</span>
+                    <strong>3.410</strong>
+                  </div>
+                  <div class="dash-kpi-card">
+                    <span>Agendamentos Hoje</span>
+                    <strong id="dashTodayCount">4</strong>
+                  </div>
+                </div>
+
+                <div class="dash-table-wrap">
+                  <div class="dash-table-header">
+                    <h4>Agenda do Dia (clique no status para simular o fluxo)</h4>
+                    <span class="hint-text">Clique nos badges de status abaixo</span>
+                  </div>
+                  <table class="dash-table">
+                    <thead>
+                      <tr>
+                        <th>Horário</th>
+                        <th>Paciente</th>
+                        <th>Procedimento</th>
+                        <th>Profissional</th>
+                        <th>Status</th>
+                      </tr>
+                    </thead>
+                    <tbody id="agendaTableBody">
+                      <!-- Populated via JS -->
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+
+              <!-- Tab 2: Anamnese & Mapa dos Pés -->
+              <div class="preview-panel" id="tab-anamnesis">
+                <div class="anamnesis-grid">
+                  <div class="anamnesis-form-col">
+                    <div class="anam-card">
+                      <h4>1. Condições de Saúde (Histórico)</h4>
+                      <div class="chip-grid" id="healthChips">
+                        <button type="button" class="toggle-chip active">Diabetes</button>
+                        <button type="button" class="toggle-chip">Hipertenso</button>
+                        <button type="button" class="toggle-chip">Cardíaco</button>
+                        <button type="button" class="toggle-chip">Problema vascular</button>
+                        <button type="button" class="toggle-chip">Alérgico</button>
+                        <button type="button" class="toggle-chip">Marca Passo</button>
+                        <button type="button" class="toggle-chip">Doenças infecciosas</button>
+                        <button type="button" class="toggle-chip">Faz tratamento</button>
+                      </div>
+                    </div>
+
+                    <div class="anam-card">
+                      <h4>2. Observações Profissionais (Pé Direito / Esquerdo)</h4>
+                      <div class="chip-grid" id="footFindingsChips">
+                        <button type="button" class="toggle-chip active">Onicocriptose</button>
+                        <button type="button" class="toggle-chip">Onicomicose</button>
+                        <button type="button" class="toggle-chip active">Calosidade</button>
+                        <button type="button" class="toggle-chip">Calo duro</button>
+                        <button type="button" class="toggle-chip">Onicogrifose</button>
+                        <button type="button" class="toggle-chip">Onicólise</button>
+                        <button type="button" class="toggle-chip">Hálux Valgus</button>
+                        <button type="button" class="toggle-chip">Verruga plantar</button>
+                        <button type="button" class="toggle-chip">Fissuras</button>
+                        <button type="button" class="toggle-chip">Tínea-pedis</button>
+                      </div>
+                      <div class="granuloma-row">
+                        <label for="granulomaSelect">Granuloma (Onicocriptose):</label>
+                        <select id="granulomaSelect">
+                          <option value="nenhum">Sem granuloma</option>
+                          <option value="tipo_1" selected>Granuloma Tipo 1</option>
+                          <option value="tipo_2">Granuloma Tipo 2</option>
+                          <option value="tipo_3">Granuloma Tipo 3</option>
+                        </select>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="anamnesis-map-col">
+                    <div class="anam-card">
+                      <div class="map-header">
+                        <div>
+                          <h4>3. Mapa Visual dos Pés (Clique para marcar)</h4>
+                          <small>Selecione um ponto na planta ou dorso</small>
+                        </div>
+                        <button type="button" class="btn btn-ghost btn-xs" id="clearFootMarks">
+                          Limpar pontos
+                        </button>
+                      </div>
+
+                      <div class="foot-diagrams">
+                        <div class="foot-box">
+                          <span>Pé Direito (Plantar)</span>
+                          <svg
+                            class="foot-svg"
+                            viewBox="0 0 140 240"
+                            data-foot="Pé Direito (Plantar)"
+                          >
+                            <path
+                              class="foot-silhouette"
+                              d="M68 38c-22 0-38 22-38 56 0 28 11 52 10 80-1 26 11 44 30 44 21 0 34-18 34-46 0-24 10-50 14-76 4-32-16-58-50-58z"
+                            />
+                            <ellipse cx="95" cy="24" rx="11" ry="15" class="foot-silhouette" />
+                            <ellipse cx="70" cy="19" rx="8" ry="12" class="foot-silhouette" />
+                            <ellipse cx="51" cy="25" rx="7" ry="10" class="foot-silhouette" />
+                            <ellipse cx="36" cy="36" rx="6" ry="9" class="foot-silhouette" />
+                            <ellipse cx="24" cy="50" rx="5" ry="7" class="foot-silhouette" />
+                            <g class="foot-markers-layer"></g>
+                          </svg>
+                        </div>
+
+                        <div class="foot-box">
+                          <span>Pé Esquerdo (Plantar)</span>
+                          <svg
+                            class="foot-svg"
+                            viewBox="0 0 140 240"
+                            data-foot="Pé Esquerdo (Plantar)"
+                          >
+                            <path
+                              class="foot-silhouette"
+                              d="M72 38c22 0 38 22 38 56 0 28-11 52-10 80 1 26-11 44-30 44-21 0-34-18-34-46 0-24-10-50-14-76-4-32 16-58 50-58z"
+                            />
+                            <ellipse cx="45" cy="24" rx="11" ry="15" class="foot-silhouette" />
+                            <ellipse cx="70" cy="19" rx="8" ry="12" class="foot-silhouette" />
+                            <ellipse cx="89" cy="25" rx="7" ry="10" class="foot-silhouette" />
+                            <ellipse cx="104" cy="36" rx="6" ry="9" class="foot-silhouette" />
+                            <ellipse cx="116" cy="50" rx="5" ry="7" class="foot-silhouette" />
+                            <g class="foot-markers-layer"></g>
+                          </svg>
+                        </div>
+                      </div>
+
+                      <div class="marks-log" id="footMarksLog">
+                        <span class="marks-empty">
+                          Clique em qualquer ponto dos pés acima para registrar uma marcação clínica.
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Tab 3: Wi-Fi Local & App Android -->
+              <div class="preview-panel" id="tab-mobile">
+                <div class="mobile-preview-grid">
+                  <div class="mobile-info-col">
+                    <h4>Como funciona a rede local da clínica</h4>
+                    <p>
+                      Ao abrir o <strong>PodoClínica</strong> no computador da recepção, ele inicia
+                      automaticamente um servidor local seguro. Qualquer celular Android ou outro PC
+                      conectado no mesmo Wi-Fi acessa os dados em tempo real —
+                      <strong>sem mensalidade extra por aparelho e sem depender de internet</strong>.
+                    </p>
+
+                    <div class="network-steps">
+                      <div class="net-step">
+                        <span class="net-num">1</span>
+                        <div>
+                          <strong>PC da Recepção (Windows)</strong>
+                          <small>Armazena o banco SQLite local e gera o endereço Wi-Fi da clínica.</small>
+                        </div>
+                      </div>
+                      <div class="net-step">
+                        <span class="net-num">2</span>
+                        <div>
+                          <strong>App Android (APK direto)</strong>
+                          <small>A equipe baixa o aplicativo direto pelo servidor local e digita o código (ex: 1001).</small>
+                        </div>
+                      </div>
+                      <div class="net-step">
+                        <span class="net-num">3</span>
+                        <div>
+                          <strong>Personalização de Tema</strong>
+                          <small>Teste abaixo a troca de paleta que a clínica pode configurar:</small>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="theme-switcher" id="themeSwitcher">
+                      <button type="button" class="theme-dot active" data-theme="teal">
+                        <span style="background:#0f766e"></span> Verde Clínica
+                      </button>
+                      <button type="button" class="theme-dot" data-theme="ocean">
+                        <span style="background:#0369a1"></span> Azul Médico
+                      </button>
+                      <button type="button" class="theme-dot" data-theme="plum">
+                        <span style="background:#7e22ce"></span> Lavanda Spa
+                      </button>
+                    </div>
+                  </div>
+
+                  <div class="mobile-device-col">
+                    <div class="android-mockup">
+                      <div class="android-notch"></div>
+                      <div class="android-screen">
+                        <div class="android-header">
+                          <strong>PodoClínica Mobile</strong>
+                          <span>Conectado · 192.168.1.15</span>
+                        </div>
+                        <div class="android-card">
+                          <small>Profissional Logado</small>
+                          <strong>Dra. Camila · Código 1001</strong>
+                          <span class="badge-abrapo">ABRAPO-SP</span>
+                        </div>
+                        <div class="android-card">
+                          <small>Próximo Paciente (Sala 02)</small>
+                          <strong>Roberto Almeida</strong>
+                          <p>Onicocriptose · Ficha pronta para preenchimento no celular</p>
+                          <button type="button" class="btn btn-primary btn-xs btn-block">
+                            Abrir Ficha de Anamnese
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Seção Rede Local & Segurança -->
+      <section class="section" id="rede-mobile">
+        <div class="container split-highlight">
+          <div class="split-text">
+            <span class="section-tag">Arquitetura Pensada para Clínicas</span>
+            <h2>Velocidade de sistema instalado com liberdade de acesso móvel</h2>
+            <p>
+              Muitos sistemas web travam quando a internet da clínica oscila. No PodoClínica,
+              toda a operação roda localmente em alta velocidade, enquanto seus profissionais usam o
+              celular ou tablet dentro das salas de atendimento.
+            </p>
+            <ul class="check-list">
+              <li>Cadastro completo de pacientes com busca instantânea por nome, celular ou e-mail</li>
+              <li>Baixa automática do agendamento para "Concluído" ao salvar a anamnese</li>
+              <li>Cópia de segurança automática antes de qualquer restauração de backup</li>
+              <li>Suporte a múltiplos profissionais com acesso individual por código</li>
+            </ul>
+          </div>
+          <div class="split-cards">
+            <div class="info-tile">
+              <strong>Modo Offline Seguro</strong>
+              <p>Mesmo se a internet cair, a clínica continua agendando e atendendo normalmente.</p>
+            </div>
+            <div class="info-tile">
+              <strong>Backup em 1 Clique</strong>
+              <p>Gere backups locais na hora ou ative o envio automático para a nuvem.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Planos -->
+      <section class="section section-alt" id="planos">
+        <div class="container">
+          <div class="section-header">
+            <span class="section-tag">Investimento Transparente</span>
+            <h2>Escolha o plano ideal para a sua clínica</h2>
+            <p>
+              Sem taxas escondidas por paciente ou por aparelho conectado na rede local. Taxa única
+              de implantação de <strong>R$ 1.000</strong> (instalação, rede Wi-Fi e treinamento).
+            </p>
+          </div>
+
+          <div class="pricing-grid">
+            <article class="pricing-card">
+              <div class="pricing-header">
+                <h3>Plano Padrão</h3>
+                <p>Ideal para clínicas que já fazem backup local próprio.</p>
+              </div>
+              <div class="pricing-price">
+                <span class="currency">R$</span>
+                <span class="amount">250</span>
+                <span class="period">/mês</span>
+              </div>
+              <div class="pricing-setup">+ <strong>R$ 1.000</strong> taxa única de implantação</div>
+              <ul class="pricing-features">
+                <li>Sistema Desktop Windows completo</li>
+                <li>Acesso via Wi-Fi local + App Android (APK)</li>
+                <li>Pacientes, profissionais e anamneses ilimitados</li>
+                <li>Agenda com fluxo completo de atendimento</li>
+                <li>Personalização com logo e cores da clínica</li>
+                <li>Backups locais no próprio computador</li>
+              </ul>
+              <button
+                type="button"
+                class="btn btn-outline btn-block open-contact-modal"
+                data-plan="Plano Padrão (R$ 250/mês + R$ 1.000 implantação)"
+              >
+                Contratar Plano Padrão
+              </button>
+            </article>
+
+            <article class="pricing-card pricing-featured">
+              <div class="pricing-badge">Mais Escolhido</div>
+              <div class="pricing-header">
+                <h3>Plano com Backup em Nuvem</h3>
+                <p>Tranquilidade total com cópias protegidas fora do computador.</p>
+              </div>
+              <div class="pricing-price">
+                <span class="currency">R$</span>
+                <span class="amount">300</span>
+                <span class="period">/mês</span>
+              </div>
+              <div class="pricing-setup">+ <strong>R$ 1.000</strong> taxa única de implantação</div>
+              <ul class="pricing-features">
+                <li><strong>Tudo do Plano Padrão incluso</strong></li>
+                <li>Backup automático criptografado em nuvem</li>
+                <li>Restauração em 1 clique direto pelo sistema</li>
+                <li>Proteção contra perda ou troca de computador</li>
+                <li>Auxílio prioritário na implantação inicial</li>
+              </ul>
+              <button
+                type="button"
+                class="btn btn-primary btn-block open-contact-modal"
+                data-plan="Plano com Backup em Nuvem (R$ 300/mês + R$ 1.000 implantação)"
+              >
+                Contratar com Backup em Nuvem
+              </button>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- FAQ -->
+      <section class="section" id="faq">
+        <div class="container faq-container">
+          <div class="section-header">
+            <span class="section-tag">Tire suas dúvidas</span>
+            <h2>Perguntas Frequentes</h2>
+          </div>
+
+          <div class="faq-list" id="faqList">
+            <div class="faq-item">
+              <button type="button" class="faq-question" aria-expanded="false">
+                <span>Preciso ter internet o tempo todo para usar o PodoClínica?</span>
+                <span class="faq-icon">+</span>
+              </button>
+              <div class="faq-answer">
+                <p>
+                  Não! O PodoClínica roda com banco de dados local (SQLite) no computador da clínica.
+                  Você atende, agenda e preenche anamneses mesmo se a internet cair, inclusive usando
+                  o App Android no Wi-Fi interno.
+                </p>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button type="button" class="faq-question" aria-expanded="false">
+                <span>Como funciona o acesso pelo celular nas salas de atendimento?</span>
+                <span class="faq-icon">+</span>
+              </button>
+              <div class="faq-answer">
+                <p>
+                  O programa principal no Windows exibe o endereço da rede local e permite baixar o
+                  App Android direto na clínica. Cada profissional entra com seu código individual
+                  (ex: 1001) e acessa a agenda e as fichas em tempo real.
+                </p>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button type="button" class="faq-question" aria-expanded="false">
+                <span>Se eu trocar de computador ou o HD estragar, perco meus dados?</span>
+                <span class="faq-icon">+</span>
+              </button>
+              <div class="faq-answer">
+                <p>
+                  No Plano Padrão você pode gerar e salvar backups locais em pendrive ou pasta segura.
+                  No Plano com Backup em Nuvem (R$ 300/mês), suas cópias ficam salvas na nuvem e podem
+                  ser restauradas com 1 clique mantendo sua licença ativa.
+                </p>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button type="button" class="faq-question" aria-expanded="false">
+                <span>Posso colocar a logomarca e as cores da minha clínica?</span>
+                <span class="faq-icon">+</span>
+              </button>
+              <div class="faq-answer">
+                <p>
+                  Sim! O sistema permite enviar a logo da sua clínica e escolher a paleta de cores do
+                  painel para deixar o ambiente com a identidade do seu espaço.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CTA Final -->
+      <section class="cta-banner">
+        <div class="container cta-inner">
+          <div>
+            <h2>Pronto para profissionalizar a gestão da sua clínica?</h2>
+            <p>
+              Agende uma demonstração rápida ou peça o link de ativação para começar hoje mesmo.
+            </p>
+          </div>
+          <button type="button" class="btn btn-white btn-lg open-contact-modal">
+            Falar com o Comercial
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="container footer-inner">
+        <div class="footer-brand">
+          <img src="./assets/favicon.svg" alt="Logo PodoClínica" class="brand-logo" />
+          <div>
+            <strong>PodoClínica</strong>
+            <p>Gestão Universal &amp; Anamnese Podológica</p>
+          </div>
+        </div>
+        <div class="footer-links">
+          <a href="#recursos">Recursos</a>
+          <a href="#preview">Prévia</a>
+          <a href="#planos">Planos</a>
+          <a href="#faq">FAQ</a>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Modal de Contato Comercial -->
+    <div class="modal-backdrop" id="contactModal" aria-hidden="true">
+      <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <button type="button" class="modal-close" id="closeContactModal" aria-label="Fechar">
+          &times;
+        </button>
+        <h3 id="modalTitle">Solicitar Demonstração / Contratação</h3>
+        <p class="modal-subtitle">
+          Preencha os dados da sua clínica para iniciar o atendimento comercial.
+        </p>
+
+        <form id="contactForm" class="contact-form">
+          <label>
+            Nome da Clínica ou Profissional
+            <input type="text" id="leadClinic" placeholder="Ex: Clínica PodoVida" required />
+          </label>
+          <label>
+            WhatsApp para contato
+            <input type="tel" id="leadPhone" placeholder="(11) 99999-9999" required />
+          </label>
+          <label>
+            Plano de interesse
+            <select id="leadPlan">
+              <option value="Plano com Backup em Nuvem (R$ 300/mês + R$ 1.000 implantação)">
+                Plano com Backup em Nuvem — R$ 300/mês (+ R$ 1.000 implantação)
+              </option>
+              <option value="Plano Padrão (R$ 250/mês + R$ 1.000 implantação)">
+                Plano Padrão — R$ 250/mês (+ R$ 1.000 implantação)
+              </option>
+              <option value="Quero apenas uma demonstração primeiro">
+                Quero apenas uma demonstração primeiro
+              </option>
+            </select>
+          </label>
+          <div class="modal-actions">
+            <button type="submit" class="btn btn-primary btn-block">
+              Enviar via WhatsApp
+            </button>
+            <button type="button" class="btn btn-ghost btn-block" id="copyLeadMsg">
+              Copiar mensagem pronta
+            </button>
+          </div>
+          <p class="form-feedback" id="formFeedback"></p>
+        </form>
+      </div>
+    </div>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
